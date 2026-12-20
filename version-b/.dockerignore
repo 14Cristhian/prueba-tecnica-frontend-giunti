@@ -11,3 +11,5 @@ public/css
 public/js
 tests
 README.md
+
+database/*.sqlite

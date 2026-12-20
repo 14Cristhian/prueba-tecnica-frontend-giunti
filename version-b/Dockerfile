@@ -32,8 +32,14 @@ RUN composer dump-autoload --optimize \
                storage/framework/cache/data storage/logs bootstrap/cache \
     && chmod -R 777 storage bootstrap/cache
 
+# La landing no usa base de datos: sesión y caché en archivo (no SQLite),
+# logs a stderr para verlos en la plataforma.
 ENV APP_ENV=production \
-    APP_DEBUG=false
+    APP_DEBUG=false \
+    SESSION_DRIVER=file \
+    CACHE_STORE=file \
+    QUEUE_CONNECTION=sync \
+    LOG_CHANNEL=stderr
 
 EXPOSE 8000
 
