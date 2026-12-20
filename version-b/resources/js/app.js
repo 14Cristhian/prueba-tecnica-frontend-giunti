@@ -54,9 +54,10 @@
             apply();
         });
 
-        // Buscador.
+        // Buscador (sincroniza el de escritorio y el del menú móvil).
         $(".js-search").on("input", function () {
             state.query = $(this).val();
+            $(".js-search").not(this).val(state.query);
             apply();
         });
 
@@ -72,12 +73,21 @@
             apply();
         });
 
-        // Menú móvil.
+        // Menú móvil: abre/cierra el panel y cambia el icono (hamburguesa ↔ X).
         $(".js-menu-toggle").on("click", function () {
             var open = $(".site-header").toggleClass("is-open").hasClass("is-open");
+            $(".js-mobile-menu").prop("hidden", !open);
             $(this)
                 .attr("aria-expanded", open ? "true" : "false")
                 .attr("aria-label", open ? "Chiudi il menu" : "Apri il menu");
+        });
+        // Al elegir un enlace del panel móvil, se cierra.
+        $(".js-mobile-menu").on("click", "a", function () {
+            $(".site-header").removeClass("is-open");
+            $(".js-mobile-menu").prop("hidden", true);
+            $(".js-menu-toggle")
+                .attr("aria-expanded", "false")
+                .attr("aria-label", "Apri il menu");
         });
 
         // --- Ordenamiento del catálogo -----------------------------------------
@@ -130,21 +140,26 @@
         function renderCart() {
             var $items = $(".js-cart-items").empty();
             cart.forEach(function (item) {
+                var minus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14"/></svg>';
+                var plus = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M5 12h14M12 5v14"/></svg>';
+                var trash = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 6h18"/><path d="M8 6V4a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2"/><path d="M19 6l-1 14a2 2 0 0 1-2 2H8a2 2 0 0 1-2-2L5 6"/><path d="M10 11v6M14 11v6"/></svg>';
                 var $li = $(
                     '<li class="cart-item">' +
                         '<img class="cart-item__img" src="' + item.image + '" alt="">' +
                         '<div class="cart-item__body">' +
-                            '<p class="cart-item__name"></p>' +
+                            '<div class="cart-item__head">' +
+                                '<h3 class="cart-item__name"></h3>' +
+                                '<button type="button" class="cart-item__remove js-remove" aria-label="Rimuovi dal carrello">' + trash + '</button>' +
+                            '</div>' +
                             '<div class="cart-item__row">' +
                                 '<div class="qty">' +
-                                    '<button type="button" class="qty__btn js-qty-dec" aria-label="Diminuisci quantità">−</button>' +
+                                    '<button type="button" class="qty__btn js-qty-dec" aria-label="Diminuisci quantità">' + minus + '</button>' +
                                     '<span class="qty__val"></span>' +
-                                    '<button type="button" class="qty__btn js-qty-inc" aria-label="Aumenta quantità">+</button>' +
+                                    '<button type="button" class="qty__btn js-qty-inc" aria-label="Aumenta quantità">' + plus + '</button>' +
                                 '</div>' +
                                 '<span class="cart-item__total"></span>' +
                             '</div>' +
                         '</div>' +
-                        '<button type="button" class="cart-item__remove js-remove" aria-label="Rimuovi dal carrello">×</button>' +
                     '</li>'
                 );
                 $li.attr("data-id", item.id);

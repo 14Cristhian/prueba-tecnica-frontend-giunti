@@ -86,18 +86,35 @@
         <div class="cart__overlay js-cart-close"></div>
         <aside class="cart__panel" role="dialog" aria-modal="true" aria-label="Il tuo carrello">
             <header class="cart__header">
-                <h2 class="cart__title">Il tuo carrello <span class="js-cart-title-count"></span></h2>
+                <h2 class="cart__title">
+                    <svg class="cart__title-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 4 6v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6Z"/><path d="M4 6h16M9 10a3 3 0 0 0 6 0"/>
+                    </svg>
+                    Il tuo carrello <span class="cart__title-count js-cart-title-count"></span>
+                </h2>
                 <button type="button" class="cart__close js-cart-close" aria-label="Chiudi il carrello">
                     <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
                 </button>
             </header>
             <ul class="cart__items js-cart-items"></ul>
-            <div class="cart__empty js-cart-empty">Il carrello è vuoto. Aggiungi test o corsi dal catalogo.</div>
+            <div class="cart__empty js-cart-empty">
+                <span class="cart__empty-icon">
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="M6 2 4 6v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V6l-2-4H6Z"/><path d="M4 6h16M9 10a3 3 0 0 0 6 0"/>
+                    </svg>
+                </span>
+                <div class="cart__empty-text">
+                    <h3 class="cart__empty-title">Il carrello è vuoto</h3>
+                    <p>Aggiungi test o corsi dal catalogo per iniziare.</p>
+                </div>
+                <button type="button" class="btn btn--outline js-cart-close">Esplora il catalogo</button>
+            </div>
             <footer class="cart__footer js-cart-footer" hidden>
                 <div class="cart__subtotal">
                     <span>Subtotale</span>
                     <span class="js-cart-subtotal">0,00 €</span>
                 </div>
+                <p class="cart__note">Spese di spedizione e IVA calcolate al checkout.</p>
                 <button type="button" class="btn btn--primary cart__checkout">Vai al checkout</button>
                 <button type="button" class="cart__clear js-cart-clear">Svuota carrello</button>
             </footer>
