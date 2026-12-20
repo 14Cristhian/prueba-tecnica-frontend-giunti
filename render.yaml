@@ -1,0 +1,19 @@
+# Blueprint de Render para la Versión B (Laravel).
+# Render lee este archivo y provisiona el servicio con el Dockerfile de version-b.
+services:
+  - type: web
+    name: giunti-version-b
+    runtime: docker
+    rootDir: version-b
+    dockerfilePath: ./Dockerfile
+    plan: free
+    region: oregon
+    autoDeploy: true
+    envVars:
+      - key: APP_ENV
+        value: production
+      - key: APP_DEBUG
+        value: "false"
+      # El valor del APP_KEY se introduce en el dashboard (no se versiona).
+      - key: APP_KEY
+        sync: false
