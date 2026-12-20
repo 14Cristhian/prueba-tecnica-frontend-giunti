@@ -62,6 +62,31 @@ npm run build    # compila Stylus → public/css y copia jQuery + app.js → pub
 
 ---
 
+## 🚀 Deploy
+
+El proyecto incluye un **`Dockerfile`** de producción (probado localmente) que
+compila los assets con Gulp y sirve la app. Funciona en cualquier plataforma que
+despliegue desde Dockerfile (Render, Railway, Fly.io…).
+
+Pasos (Render o Railway):
+
+1. Nuevo servicio → **Deploy from GitHub repo** → este repositorio.
+2. **Root Directory**: `version-b` · **Runtime/Builder**: Dockerfile.
+3. Variables de entorno:
+   - `APP_KEY` → genera una con `php artisan key:generate --show` y pégala.
+   - `APP_ENV=production`, `APP_DEBUG=false`.
+4. Deploy. La plataforma expone el puerto vía `$PORT` (ya contemplado).
+
+Prueba local con Docker:
+
+```bash
+docker build -t giunti-version-b .
+docker run --rm -p 8000:8000 -e APP_KEY="base64:..." giunti-version-b
+# → http://localhost:8000
+```
+
+---
+
 ## 🗂️ Estructura
 
 ```
