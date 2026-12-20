@@ -6,9 +6,10 @@
 .site-footer__logo { height: 32px; width: auto; filter: brightness(0) invert(1); }
 .site-footer__desc { max-width: 28rem; font-size: 0.875rem; color: #bfd7f2; margin: 20px 0; }
 
-.socials { list-style: none; display: flex; gap: 20px; }
-.socials a { font-size: 0.875rem; color: #bfd7f2; transition: color 0.2s ease; }
-.socials a:hover { color: #fff; }
+.socials { list-style: none; display: flex; align-items: center; gap: 12px; }
+.socials a { display: inline-grid; place-items: center; width: 40px; height: 40px; border-radius: 999px; background: rgba(255, 255, 255, 0.1); color: #fff; transition: background-color 0.2s ease; }
+.socials a:hover { background: accent; }
+.socials svg { width: 18px; height: 18px; }
 
 .site-footer__nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
 @media (min-width: 640px) { .site-footer__nav { grid-template-columns: repeat(3, 1fr); } }
