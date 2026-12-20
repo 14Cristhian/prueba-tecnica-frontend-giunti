@@ -1,0 +1,55 @@
+// Catálogo: filtros, grilla responsive (3/2/1), card, badge, precio y vacío.
+.catalog { padding: 64px 0; }
+@media (min-width: 1024px) { .catalog { padding: 96px 0; } }
+.catalog__head { margin-bottom: 40px; }
+
+.filters { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 24px; }
+.filter {
+  display: inline-flex; align-items: center; gap: 8px; border: 1px solid line; background: #fff;
+  color: inkSoft; border-radius: 999px; padding: 8px 16px; font-size: 0.875rem; font-weight: 500;
+  transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
+}
+.filter:hover { border-color: primaryBorder; background: primaryTint; color: primaryDark; }
+.filter--active { background: primary; border-color: primary; color: #fff; }
+.filter__count { font-size: 0.75rem; font-weight: 600; background: primaryTint; color: primary; border-radius: 999px; padding: 2px 7px; }
+.filter--active .filter__count { background: rgba(255, 255, 255, 0.2); color: #fff; }
+
+.catalog__count { margin-top: 20px; font-size: 0.875rem; font-weight: 500; color: inkSoft; }
+
+.grid { list-style: none; display: grid; grid-template-columns: 1fr; gap: 24px; }
+@media (min-width: 640px) { .grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .grid { grid-template-columns: repeat(3, 1fr); } }
+
+.card {
+  display: flex; flex-direction: column; background: surface; border: 1px solid line;
+  border-radius: 12px; overflow: hidden; transition: transform 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+.card:hover { transform: translateY(-4px); border-color: lineStrong; box-shadow: shadowMd; }
+.card__media { position: relative; aspect-ratio: 4 / 3; background: surfaceMuted; }
+.card__img { width: 100%; height: 100%; object-fit: cover; }
+
+.badge {
+  position: absolute; top: 12px; left: 12px; display: inline-flex; align-items: center; gap: 6px;
+  background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(4px); border: 1px solid line;
+  color: inkSoft; font-size: 0.75rem; font-weight: 600; border-radius: 999px; padding: 4px 10px;
+}
+.badge__dot { width: 6px; height: 6px; border-radius: 50%; }
+.badge--discount { left: auto; right: 12px; background: primaryDark; color: #fff; border-color: primaryDark; }
+
+.card__body { display: flex; flex-direction: column; flex: 1; padding: 20px; }
+.card__kind { font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; color: inkFaint; }
+.card__featured { color: accentDark; margin-left: 8px; }
+.card__title { font-family: fontDisplay; font-size: 1.0625rem; font-weight: 700; line-height: 1.3; color: ink; margin-top: 10px; }
+.card__title a:hover { color: primaryDark; }
+.card__summary {
+  font-size: 0.875rem; color: inkSoft; margin-top: 8px;
+  display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden;
+}
+.card__meta { margin-top: 16px; display: flex; flex-direction: column; gap: 8px; font-size: 0.875rem; color: inkSoft; }
+.card__footer { margin-top: auto; padding-top: 16px; border-top: 1px solid line; display: flex; align-items: flex-end; justify-content: space-between; gap: 12px; }
+.price__original { display: block; font-size: 0.75rem; color: inkFaint; text-decoration: line-through; }
+.price__final { font-family: fontDisplay; font-size: 1.375rem; font-weight: 700; color: ink; }
+
+.empty-state { text-align: center; padding: 64px 24px; border: 1px dashed lineStrong; border-radius: 16px; background: surfaceSubtle; }
+.empty-state__title { font-family: fontDisplay; font-size: 1.25rem; color: ink; }
+.empty-state__text { color: inkSoft; margin: 8px auto 20px; max-width: 32rem; }

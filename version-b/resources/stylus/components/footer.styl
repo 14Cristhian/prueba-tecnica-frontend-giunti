@@ -1,0 +1,26 @@
+// Pie de página oscuro con la marca, navegación, redes y copyright.
+.site-footer { background: primaryDeep; color: #dbeafe; padding: 56px 0 24px; }
+.site-footer__grid { display: grid; gap: 48px; }
+@media (min-width: 1024px) { .site-footer__grid { grid-template-columns: 1.4fr 2fr; } }
+
+.site-footer__logo { height: 32px; width: auto; filter: brightness(0) invert(1); }
+.site-footer__desc { max-width: 28rem; font-size: 0.875rem; color: #bfd7f2; margin: 20px 0; }
+
+.socials { list-style: none; display: flex; gap: 20px; }
+.socials a { font-size: 0.875rem; color: #bfd7f2; transition: color 0.2s ease; }
+.socials a:hover { color: #fff; }
+
+.site-footer__nav { display: grid; grid-template-columns: repeat(2, 1fr); gap: 32px; }
+@media (min-width: 640px) { .site-footer__nav { grid-template-columns: repeat(3, 1fr); } }
+.footer-col__title { font-size: 0.875rem; font-weight: 600; text-transform: uppercase; color: #fff; margin-bottom: 16px; }
+.footer-col ul { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.footer-col a { font-size: 0.875rem; color: #bfd7f2; transition: color 0.2s ease; }
+.footer-col a:hover { color: #fff; }
+
+.site-footer__bottom {
+  display: flex; flex-direction: column; gap: 16px; margin-top: 48px; padding-top: 24px;
+  border-top: 1px solid rgba(255, 255, 255, 0.1); font-size: 0.875rem; color: #8fb6e2;
+}
+@media (min-width: 640px) { .site-footer__bottom { flex-direction: row; justify-content: space-between; align-items: center; } }
+.legal { list-style: none; display: flex; gap: 24px; }
+.legal a:hover { color: #fff; }

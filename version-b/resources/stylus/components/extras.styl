@@ -1,0 +1,64 @@
+// Extras para igualar la Versión A: carrito, orden, mapa y back-to-top.
+
+// Botón de carrito en el header
+.cart-btn { position: relative; display: inline-flex; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: none; color: ink; border-radius: 8px; }
+.cart-btn:hover { background: surfaceMuted; color: primaryDark; }
+.cart-btn svg { width: 22px; height: 22px; }
+.cart-btn__count { position: absolute; top: 2px; right: 2px; min-width: 18px; height: 18px; display: inline-grid; place-items: center; padding: 0 5px; background: accent; color: #fff; font-size: 11px; font-weight: 700; border-radius: 999px; }
+
+// Barra de orden del catálogo
+.catalog__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
+.catalog__toolbar .catalog__count { margin-top: 0; }
+.sort__select { height: 40px; border: 1px solid line; border-radius: 999px; background: #fff; padding: 0 16px; font-size: 0.875rem; font-weight: 500; color: ink; cursor: pointer; }
+.sort__select:focus { outline: none; border-color: accent; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+
+// Mapa de contacto
+.contact-map { position: relative; margin-top: 48px; border: 1px solid line; border-radius: 16px; overflow: hidden; box-shadow: shadowSm; }
+.contact-map__frame { display: block; width: 100%; height: 360px; border: 0; filter: grayscale(0.25) contrast(1.05); }
+@media (min-width: 640px) { .contact-map__frame { height: 420px; } }
+.contact-map__card { position: absolute; top: 24px; left: 24px; max-width: 280px; background: rgba(255, 255, 255, 0.95); backdrop-filter: blur(4px); border: 1px solid line; border-radius: 12px; padding: 20px; box-shadow: shadowMd; }
+@media (max-width: 639px) { .contact-map__card { top: auto; bottom: 16px; left: 16px; right: 16px; max-width: none; } }
+.contact-map__name { font-family: fontDisplay; font-weight: 700; color: ink; }
+.contact-map__address { font-style: normal; font-size: 0.875rem; color: inkSoft; margin-top: 8px; line-height: 1.5; }
+.contact-map__link { display: inline-block; margin-top: 12px; font-size: 0.875rem; font-weight: 600; color: primaryDark; }
+.contact-map__link:hover { color: primary; }
+
+// Botón volver arriba
+.back-to-top { position: fixed; right: 20px; bottom: 20px; z-index: 40; width: 48px; height: 48px; display: inline-grid; place-items: center; background: primary; color: #fff; border: none; border-radius: 999px; box-shadow: shadowLg; transition: background-color 0.2s ease, transform 0.2s ease; }
+.back-to-top:hover { background: primaryDark; transform: translateY(-2px); }
+.back-to-top svg { width: 20px; height: 20px; }
+@media (min-width: 640px) { .back-to-top { right: 32px; bottom: 32px; } }
+
+// Drawer del carrito
+.cart { position: fixed; inset: 0; z-index: 70; visibility: hidden; }
+.cart.is-open { visibility: visible; }
+.cart__overlay { position: absolute; inset: 0; background: rgba(9, 29, 56, 0.4); backdrop-filter: blur(2px); opacity: 0; transition: opacity 0.25s ease; }
+.cart.is-open .cart__overlay { opacity: 1; }
+.cart__panel { position: absolute; top: 0; right: 0; height: 100%; width: 100%; max-width: 420px; background: #fff; box-shadow: shadowLg; display: flex; flex-direction: column; transform: translateX(100%); transition: transform 0.35s ease; }
+.cart.is-open .cart__panel { transform: translateX(0); }
+.cart__header { display: flex; align-items: center; justify-content: space-between; padding: 16px 20px; border-bottom: 1px solid line; }
+.cart__title { font-family: fontDisplay; font-size: 1.125rem; font-weight: 700; color: ink; }
+.cart__close { width: 36px; height: 36px; display: grid; place-items: center; background: none; border: none; border-radius: 8px; color: inkSoft; }
+.cart__close:hover { background: surfaceMuted; color: ink; }
+.cart__close svg { width: 20px; height: 20px; }
+.cart__items { list-style: none; flex: 1; overflow-y: auto; padding: 0 20px; }
+.cart-item { display: flex; gap: 16px; padding: 16px 0; border-bottom: 1px solid line; }
+.cart-item__img { width: 72px; height: 72px; object-fit: cover; border-radius: 10px; background: surfaceMuted; flex-shrink: 0; }
+.cart-item__body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 10px; }
+.cart-item__name { font-size: 0.875rem; font-weight: 600; color: ink; }
+.cart-item__row { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-top: auto; }
+.qty { display: inline-flex; align-items: center; border: 1px solid line; border-radius: 999px; }
+.qty__btn { width: 30px; height: 30px; display: grid; place-items: center; background: none; border: none; color: inkSoft; font-size: 16px; }
+.qty__btn:hover { background: surfaceMuted; }
+.qty__val { min-width: 28px; text-align: center; font-size: 0.875rem; font-weight: 600; }
+.cart-item__total { font-size: 0.875rem; font-weight: 700; color: ink; }
+.cart-item__remove { width: 28px; height: 28px; align-self: flex-start; background: none; border: none; color: inkFaint; font-size: 18px; border-radius: 6px; }
+.cart-item__remove:hover { background: #fef2f2; color: danger; }
+.cart__empty { flex: 1; display: flex; align-items: center; justify-content: center; text-align: center; padding: 40px; color: inkSoft; }
+.cart__footer { border-top: 1px solid line; padding: 20px; background: surfaceSubtle; }
+.cart__subtotal { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+.cart__subtotal span:first-child { color: inkSoft; font-size: 0.875rem; }
+.cart__subtotal span:last-child { font-family: fontDisplay; font-size: 1.25rem; font-weight: 700; color: ink; }
+.cart__checkout { width: 100%; }
+.cart__clear { width: 100%; margin-top: 12px; background: none; border: none; color: inkFaint; font-size: 0.875rem; font-weight: 500; }
+.cart__clear:hover { color: danger; }

@@ -1,0 +1,22 @@
+# Monorepo root ignores — each version also has its own .gitignore.
+
+# OS / editor
+.DS_Store
+Thumbs.db
+*.swp
+.idea/
+.vscode/
+
+# Logs
+*.log
+
+# Env
+.env
+.env.*
+!.env.example
+
+# Dependencies / build artifacts (safety net; version-a/.gitignore is authoritative)
+node_modules/
+.next/
+dist/
+build/

@@ -1,0 +1,26 @@
+// Hero: copy a la izquierda, imagen con caption a la derecha.
+.hero { position: relative; overflow: hidden; background: surfaceMuted; border-bottom: 1px solid line; }
+.hero__grid { display: grid; gap: 48px; padding: 64px 0; align-items: center; }
+@media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; padding: 96px 0; } }
+
+.hero__title {
+  font-family: fontDisplay; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: ink;
+  font-size: clamp(2.5rem, 1.5rem + 4vw, 3.4rem); margin: 24px 0;
+}
+.hero__dot { color: accent; }
+.hero__text { color: inkSoft; font-size: 1.125rem; max-width: 36rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+
+.stats { display: flex; gap: 32px; margin-top: 8px; }
+.stats__value { font-family: fontDisplay; font-weight: 700; font-size: 1.875rem; color: primaryDark; }
+.stats__label { font-size: 0.875rem; color: inkSoft; }
+.stats__item + .stats__item { padding-left: 32px; border-left: 1px solid lineStrong; }
+
+.hero__visual { position: relative; }
+.hero__img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; border: 1px solid #fff; box-shadow: shadowLg; }
+.hero__caption {
+  position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 16px;
+  display: flex; align-items: center; gap: 10px; color: #fff; font-size: 0.875rem; font-weight: 500;
+  background: linear-gradient(to top, rgba(9, 29, 56, 0.8), transparent); border-radius: 0 0 16px 16px;
+}
+.hero__caption-dot { width: 6px; height: 6px; border-radius: 50%; background: accent; }

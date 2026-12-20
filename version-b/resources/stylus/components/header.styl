@@ -1,0 +1,38 @@
+// Cabecera: barra utilitaria, barra principal y menú móvil (hamburguesa).
+.site-header { position: sticky; top: 0; z-index: 50; }
+
+.utility-bar { display: none; background: #fff; border-bottom: 1px solid line; font-size: 0.75rem; color: inkSoft; }
+@media (min-width: 1024px) { .utility-bar { display: block; } }
+.utility-bar__inner { display: flex; align-items: center; justify-content: space-between; height: 40px; }
+.utility-bar__links { list-style: none; display: flex; gap: 24px; }
+.utility-bar__links a:hover { color: primaryDark; }
+
+.site-header__main { position: relative; background: rgba(255, 255, 255, 0.92); backdrop-filter: blur(8px); border-bottom: 1px solid line; }
+.site-header__inner { display: flex; align-items: center; gap: 16px; height: 72px; }
+
+.logo__img { height: 32px; width: auto; }
+
+.nav { display: none; }
+@media (min-width: 1024px) { .nav { display: block; } }
+.nav__list { list-style: none; display: flex; gap: 4px; }
+.nav__link { display: block; padding: 8px 14px; border-radius: 8px; font-size: 0.875rem; font-weight: 500; color: inkSoft; transition: color 0.2s ease; }
+.nav__link:hover { color: primaryDark; }
+
+.search { position: relative; margin-left: auto; flex: 1; min-width: 0; max-width: 320px; }
+.search__icon { position: absolute; left: 14px; top: 50%; transform: translateY(-50%); width: 18px; height: 18px; color: inkFaint; pointer-events: none; }
+.search__input { width: 100%; height: 44px; border: 1px solid line; border-radius: 999px; padding: 0 16px 0 40px; font-size: 0.875rem; background: #fff; }
+.search__input:focus { outline: none; border-color: accent; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
+
+.site-header__cta { margin-left: 8px; }
+@media (max-width: 767px) { .site-header__cta { display: none; } }
+
+.hamburger { display: inline-flex; flex-direction: column; gap: 5px; align-items: center; justify-content: center; width: 44px; height: 44px; background: none; border: none; }
+.hamburger span { width: 22px; height: 2px; background: ink; border-radius: 2px; }
+@media (min-width: 1024px) { .hamburger { display: none; } }
+
+// Menú desplegable en móvil/tablet.
+@media (max-width: 1023px) {
+  .site-header.is-open .nav { display: block; position: absolute; top: 100%; left: 0; right: 0; background: #fff; border-bottom: 1px solid line; padding: 12px 20px; box-shadow: shadowMd; }
+  .site-header.is-open .nav__list { flex-direction: column; gap: 0; }
+  .site-header.is-open .nav__link { padding: 12px; }
+}

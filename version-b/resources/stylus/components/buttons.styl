@@ -1,0 +1,20 @@
+// Botón reutilizable con variantes (primary / accent / outline) y tamaños.
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 8px;
+  font-weight: 600; font-size: 0.875rem; border-radius: 999px;
+  border: 1px solid transparent; padding: 0 20px; height: 44px;
+  white-space: nowrap; transition: background-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+.btn--sm { height: 40px; padding: 0 16px; }
+.btn--lg { height: 52px; padding: 0 28px; font-size: 0.9375rem; }
+
+.btn--primary { background: primary; color: #fff; box-shadow: shadowSm; }
+.btn--primary:hover { background: primaryDark; transform: translateY(-1px); box-shadow: shadowMd; }
+
+.btn--accent { background: accent; color: #fff; box-shadow: shadowSm; }
+.btn--accent:hover { background: accentDark; transform: translateY(-1px); box-shadow: shadowMd; }
+
+.btn--outline { background: transparent; border-color: primaryBorder; color: primaryDark; }
+.btn--outline:hover { background: primaryTint; border-color: primary; }
+
+.btn:active { transform: translateY(0); }

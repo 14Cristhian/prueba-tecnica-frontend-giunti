@@ -1,0 +1,16 @@
+{
+  "private": true,
+  "scripts": {
+    "dev": "gulp watch",
+    "build": "gulp build"
+  },
+  "devDependencies": {
+    "gulp": "^5.0.1",
+    "gulp-clean-css": "^4.3.0",
+    "gulp-concat": "^2.6.1",
+    "gulp-stylus": "^3.0.1"
+  },
+  "dependencies": {
+    "jquery": "^3.7.1"
+  }
+}
