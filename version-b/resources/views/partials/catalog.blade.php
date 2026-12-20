@@ -29,12 +29,20 @@
                     <span class="js-result-count">{{ count($products) }}</span> risultati
                 </p>
                 <div class="sort">
+                    <svg class="sort__icon" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                         stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m21 16-4 4-4-4"/><path d="M17 20V4"/><path d="m3 8 4-4 4 4"/><path d="M7 4v16"/>
+                    </svg>
                     <label for="js-sort" class="sr-only">Ordina per</label>
                     <select id="js-sort" class="sort__select js-sort">
                         <option value="rilevanza">Rilevanza</option>
                         <option value="prezzo-asc">Prezzo crescente</option>
                         <option value="prezzo-desc">Prezzo decrescente</option>
                     </select>
+                    <svg class="sort__chevron" viewBox="0 0 16 16" fill="none" stroke="currentColor"
+                         stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                        <path d="m4 6 4 4 4-4"/>
+                    </svg>
                 </div>
             </div>
         </div>

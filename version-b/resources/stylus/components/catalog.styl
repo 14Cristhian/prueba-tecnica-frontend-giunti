@@ -9,7 +9,9 @@
   color: inkSoft; border-radius: 999px; padding: 8px 16px; font-size: 0.875rem; font-weight: 500;
   transition: background-color 0.2s ease, border-color 0.2s ease, color 0.2s ease;
 }
-.filter:hover { border-color: primaryBorder; background: primaryTint; color: primaryDark; }
+// El hover solo aplica a los filtros NO activos (como en Next), para que el
+// activo no cambie de color mientras el mouse sigue encima.
+.filter:not(.filter--active):hover { border-color: primaryBorder; background: primaryTint; color: primaryDark; }
 .filter--active { background: primary; border-color: primary; color: #fff; }
 .filter__count { font-size: 0.75rem; font-weight: 600; background: primaryTint; color: primary; border-radius: 999px; padding: 2px 7px; }
 .filter--active .filter__count { background: rgba(255, 255, 255, 0.2); color: #fff; }

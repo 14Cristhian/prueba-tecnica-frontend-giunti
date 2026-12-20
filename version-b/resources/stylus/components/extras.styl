@@ -9,7 +9,10 @@
 // Barra de orden del catálogo
 .catalog__toolbar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 16px; margin-top: 20px; }
 .catalog__toolbar .catalog__count { margin-top: 0; }
-.sort__select { height: 40px; border: 1px solid line; border-radius: 999px; background: #fff; padding: 0 16px; font-size: 0.875rem; font-weight: 500; color: ink; cursor: pointer; }
+.sort { position: relative; display: inline-flex; align-items: center; }
+.sort__icon { position: absolute; left: 12px; width: 16px; height: 16px; color: inkFaint; pointer-events: none; }
+.sort__chevron { position: absolute; right: 12px; width: 16px; height: 16px; color: inkFaint; pointer-events: none; }
+.sort__select { height: 40px; appearance: none; -webkit-appearance: none; border: 1px solid line; border-radius: 999px; background: #fff; padding: 0 36px; font-size: 0.875rem; font-weight: 500; color: ink; cursor: pointer; }
 .sort__select:focus { outline: none; border-color: accent; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
 
 // Mapa de contacto
