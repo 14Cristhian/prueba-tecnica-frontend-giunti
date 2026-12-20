@@ -28,7 +28,9 @@ COPY --from=assets /app/public/css ./public/css
 COPY --from=assets /app/public/js ./public/js
 
 RUN composer dump-autoload --optimize \
-    && chmod -R 775 storage bootstrap/cache
+    && mkdir -p storage/framework/sessions storage/framework/views \
+               storage/framework/cache/data storage/logs bootstrap/cache \
+    && chmod -R 777 storage bootstrap/cache
 
 ENV APP_ENV=production \
     APP_DEBUG=false
