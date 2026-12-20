@@ -8,6 +8,57 @@
     <meta name="description" content="Test psicologici e percorsi di formazione per professionisti. Strumenti validati scientificamente per la valutazione clinica, scolastica e organizzativa.">
     <meta name="theme-color" content="#1b4f8a">
 
+    {{-- SEO: canonical, Open Graph, Twitter Card y datos estructurados. --}}
+    @php
+        $siteName = 'Giunti Psychometrics';
+        $siteDesc = 'Test psicologici e percorsi di formazione per professionisti. Strumenti validati scientificamente per la valutazione clinica, scolastica e organizzativa.';
+        $ogTitle  = $siteName.' · Dove la scienza incontra le persone';
+        $ogImage  = 'https://images.unsplash.com/photo-1579165466949-3180a3d056d5?auto=format&fit=crop&w=1200&h=630&q=70';
+        $canonical = url('/');
+        $socials = [
+            'https://it.linkedin.com/company/giunti-psychometrics-italy',
+            'https://www.facebook.com/GiuntiPsychometricsItaly/',
+            'https://www.instagram.com/giuntipsychometrics/',
+            'https://www.youtube.com/user/GiuntiOS',
+        ];
+        $ld = [
+            '@context' => 'https://schema.org',
+            '@graph' => [
+                [
+                    '@type' => 'Organization',
+                    '@id' => $canonical.'#organization',
+                    'name' => $siteName,
+                    'url' => $canonical,
+                    'description' => $siteDesc,
+                    'logo' => url('img/giunti-logo.png'),
+                    'sameAs' => $socials,
+                ],
+                [
+                    '@type' => 'WebSite',
+                    '@id' => $canonical.'#website',
+                    'url' => $canonical,
+                    'name' => $siteName,
+                    'inLanguage' => 'it-IT',
+                    'publisher' => ['@id' => $canonical.'#organization'],
+                ],
+            ],
+        ];
+    @endphp
+    <link rel="canonical" href="{{ $canonical }}">
+    <meta name="robots" content="index, follow">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="it_IT">
+    <meta property="og:url" content="{{ $canonical }}">
+    <meta property="og:site_name" content="{{ $siteName }}">
+    <meta property="og:title" content="{{ $ogTitle }}">
+    <meta property="og:description" content="{{ $siteDesc }}">
+    <meta property="og:image" content="{{ $ogImage }}">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="{{ $ogTitle }}">
+    <meta name="twitter:description" content="{{ $siteDesc }}">
+    <meta name="twitter:image" content="{{ $ogImage }}">
+    <script type="application/ld+json">{!! json_encode($ld, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE) !!}</script>
+
     <link rel="icon" type="image/png" href="{{ asset('img/favicon.png') }}">
 
     {{-- Tipografía (misma pareja que la Versión A): Plus Jakarta Sans + Inter. --}}

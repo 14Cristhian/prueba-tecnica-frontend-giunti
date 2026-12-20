@@ -8,20 +8,20 @@ import {
   subtotalCents,
   totalQuantity,
   type CartLine,
-} from "./cart";
+} from "@/features/cart/lib/cart";
 
 describe("cart logic", () => {
   describe("addLine", () => {
-    it("adds a new product with quantity 1 by default", () => {
+    it("añade un producto nuevo con cantidad 1 por defecto", () => {
       expect(addLine([], "a")).toEqual([{ productId: "a", quantity: 1 }]);
     });
 
-    it("increments an existing product instead of duplicating it", () => {
+    it("incrementa un producto existente en vez de duplicarlo", () => {
       const lines: CartLine[] = [{ productId: "a", quantity: 2 }];
       expect(addLine(lines, "a")).toEqual([{ productId: "a", quantity: 3 }]);
     });
 
-    it("does not mutate the input array", () => {
+    it("no muta el array de entrada", () => {
       const lines: CartLine[] = [{ productId: "a", quantity: 1 }];
       addLine(lines, "b");
       expect(lines).toEqual([{ productId: "a", quantity: 1 }]);
@@ -29,19 +29,19 @@ describe("cart logic", () => {
   });
 
   describe("setQuantity", () => {
-    it("updates the quantity of a line", () => {
+    it("actualiza la cantidad de una línea", () => {
       const lines: CartLine[] = [{ productId: "a", quantity: 1 }];
       expect(setQuantity(lines, "a", 4)).toEqual([
         { productId: "a", quantity: 4 },
       ]);
     });
 
-    it("removes the line when quantity drops to 0 or below", () => {
+    it("elimina la línea cuando la cantidad baja a 0 o menos", () => {
       const lines: CartLine[] = [{ productId: "a", quantity: 1 }];
       expect(setQuantity(lines, "a", 0)).toEqual([]);
     });
 
-    it("clamps the quantity to the maximum of 99", () => {
+    it("limita la cantidad al máximo de 99", () => {
       const lines: CartLine[] = [{ productId: "a", quantity: 1 }];
       expect(setQuantity(lines, "a", 500)).toEqual([
         { productId: "a", quantity: 99 },
@@ -50,7 +50,7 @@ describe("cart logic", () => {
   });
 
   describe("removeLine", () => {
-    it("removes only the targeted product", () => {
+    it("elimina solo el producto indicado", () => {
       const lines: CartLine[] = [
         { productId: "a", quantity: 1 },
         { productId: "b", quantity: 2 },
@@ -60,7 +60,7 @@ describe("cart logic", () => {
   });
 
   describe("totalQuantity", () => {
-    it("sums quantities across all lines", () => {
+    it("suma las cantidades de todas las líneas", () => {
       const lines: CartLine[] = [
         { productId: "a", quantity: 2 },
         { productId: "b", quantity: 3 },
@@ -68,13 +68,13 @@ describe("cart logic", () => {
       expect(totalQuantity(lines)).toBe(5);
     });
 
-    it("returns 0 for an empty cart", () => {
+    it("devuelve 0 para un carrito vacío", () => {
       expect(totalQuantity([])).toBe(0);
     });
   });
 
   describe("subtotalCents", () => {
-    it("multiplies each line by its resolved price", () => {
+    it("multiplica cada línea por su precio resuelto", () => {
       const lines: CartLine[] = [
         { productId: "a", quantity: 2 }, // 2 × 1000
         { productId: "b", quantity: 1 }, // 1 × 500
@@ -85,7 +85,7 @@ describe("cart logic", () => {
   });
 
   describe("reconcile", () => {
-    it("drops lines whose product id is unknown", () => {
+    it("descarta líneas cuyo id de producto es desconocido", () => {
       const lines: CartLine[] = [
         { productId: "a", quantity: 1 },
         { productId: "ghost", quantity: 1 },

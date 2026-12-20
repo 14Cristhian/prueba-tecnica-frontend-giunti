@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Inter, Plus_Jakarta_Sans } from "next/font/google";
 
+import { StructuredData } from "@/components/seo/StructuredData";
 import { SITE } from "@/config/site";
 import "./globals.css";
 
@@ -37,12 +38,28 @@ export const metadata: Metadata = {
     "Giunti Psychometrics",
   ],
   authors: [{ name: SITE.name }],
+  alternates: { canonical: "/" },
   openGraph: {
     type: "website",
     locale: "it_IT",
+    url: SITE.url,
     siteName: SITE.name,
     title: `${SITE.name} · ${SITE.tagline}`,
     description: SITE.description,
+    images: [
+      {
+        url: SITE.ogImage,
+        width: 1200,
+        height: 630,
+        alt: `${SITE.name} — ${SITE.tagline}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${SITE.name} · ${SITE.tagline}`,
+    description: SITE.description,
+    images: [SITE.ogImage],
   },
   robots: { index: true, follow: true },
 };
@@ -57,7 +74,10 @@ export default function RootLayout({
 }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="it" className={`${inter.variable} ${jakarta.variable}`}>
-      <body className="min-h-dvh antialiased">{children}</body>
+      <body className="min-h-dvh antialiased">
+        <StructuredData />
+        {children}
+      </body>
     </html>
   );
 }

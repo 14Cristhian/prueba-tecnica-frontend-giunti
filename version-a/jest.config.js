@@ -10,5 +10,6 @@ module.exports = {
   transform: {
     "^.+\\.(t|j)sx?$": ["@swc/jest"],
   },
-  testMatch: ["<rootDir>/src/**/*.test.ts"],
+  // Los tests viven en test/, espejando la estructura de src/.
+  testMatch: ["<rootDir>/test/**/*.test.ts"],
 };

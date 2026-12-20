@@ -30,7 +30,9 @@ export const SITE = {
   tagline: "Dove la scienza incontra le persone",
   description:
     "Test psicologici e percorsi di formazione per professionisti. Strumenti validati scientificamente per la valutazione clinica, scolastica e organizzativa.",
-  url: "https://giunti-psychometrics.example",
+  url: "https://prueba-tecnica-frontend-giunti.vercel.app",
+  ogImage:
+    "https://images.unsplash.com/photo-1579165466949-3180a3d056d5?auto=format&fit=crop&w=1200&h=630&q=70",
   email: "info@giuntipsy.example",
   phone: "+39 055 650 301",
   address: "Via Fra' Paolo Sarpi 7A, Firenze",

@@ -1,13 +1,13 @@
 import { describe, expect, it } from "@jest/globals";
 
-import type { Product } from "@/types/catalog";
 import {
   countByCategory,
   filterProducts,
   sortProducts,
-} from "./filter";
+} from "@/features/catalog/lib/filter";
+import type { Product } from "@/types/catalog";
 
-/** Minimal product factory for focused, readable tests. */
+/** Factory mínima de productos para tests enfocados y legibles. */
 function makeProduct(overrides: Partial<Product> & { id: string }): Product {
   return {
     kind: "test",
@@ -46,13 +46,13 @@ const PRODUCTS: Product[] = [
 ];
 
 describe("filterProducts", () => {
-  it("returns everything for category 'tutti' and an empty query", () => {
+  it("devuelve todo con categoría 'tutti' y búsqueda vacía", () => {
     expect(filterProducts(PRODUCTS, { category: "tutti", query: "" })).toHaveLength(
       3,
     );
   });
 
-  it("filters by category", () => {
+  it("filtra por categoría", () => {
     const result = filterProducts(PRODUCTS, {
       category: "scuola-eta-evolutiva",
       query: "",
@@ -60,7 +60,7 @@ describe("filterProducts", () => {
     expect(result.map((p) => p.id)).toEqual(["b"]);
   });
 
-  it("matches the query by name, case- and accent-insensitively", () => {
+  it("coincide por nombre, sin distinguir mayúsculas ni acentos", () => {
     const result = filterProducts(PRODUCTS, {
       category: "tutti",
       query: "eta",
@@ -68,7 +68,7 @@ describe("filterProducts", () => {
     expect(result.map((p) => p.id)).toEqual(["b"]);
   });
 
-  it("also matches by author", () => {
+  it("también coincide por autor", () => {
     const result = filterProducts(PRODUCTS, {
       category: "tutti",
       query: "rossi",
@@ -76,7 +76,7 @@ describe("filterProducts", () => {
     expect(result.map((p) => p.id)).toEqual(["b"]);
   });
 
-  it("combines category and query (AND)", () => {
+  it("combina categoría y búsqueda (AND)", () => {
     const result = filterProducts(PRODUCTS, {
       category: "clinica-neuropsicologia",
       query: "organizzativo",
@@ -86,22 +86,22 @@ describe("filterProducts", () => {
 });
 
 describe("sortProducts", () => {
-  it("sorts by ascending final price", () => {
+  it("ordena por precio final ascendente", () => {
     const result = sortProducts(PRODUCTS, "prezzo-asc");
     expect(result.map((p) => p.id)).toEqual(["c", "a", "b"]);
   });
 
-  it("sorts by descending final price", () => {
+  it("ordena por precio final descendente", () => {
     const result = sortProducts(PRODUCTS, "prezzo-desc");
     expect(result.map((p) => p.id)).toEqual(["b", "a", "c"]);
   });
 
-  it("surfaces featured items first for 'rilevanza'", () => {
+  it("pone primero los destacados en 'rilevanza'", () => {
     const result = sortProducts(PRODUCTS, "rilevanza");
     expect(result[0].id).toBe("b");
   });
 
-  it("does not mutate the input", () => {
+  it("no muta la entrada", () => {
     const before = PRODUCTS.map((p) => p.id);
     sortProducts(PRODUCTS, "prezzo-asc");
     expect(PRODUCTS.map((p) => p.id)).toEqual(before);
@@ -109,7 +109,7 @@ describe("sortProducts", () => {
 });
 
 describe("countByCategory", () => {
-  it("counts products per category and includes 'tutti'", () => {
+  it("cuenta productos por categoría e incluye 'tutti'", () => {
     const counts = countByCategory(PRODUCTS);
     expect(counts.tutti).toBe(3);
     expect(counts["clinica-neuropsicologia"]).toBe(1);
