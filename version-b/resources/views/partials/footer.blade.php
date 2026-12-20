@@ -16,7 +16,7 @@
     <div class="container site-footer__grid">
         <div class="site-footer__brand">
             <img src="{{ asset('img/giunti-logo.png') }}" alt="Giunti Psychometrics"
-                 class="site-footer__logo">
+                 class="site-footer__logo" width="974" height="300" loading="lazy">
             <p class="site-footer__desc">
                 Test psicologici e percorsi di formazione per professionisti.
                 Strumenti validati scientificamente per la valutazione clinica,

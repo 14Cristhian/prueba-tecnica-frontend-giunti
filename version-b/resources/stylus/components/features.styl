@@ -11,8 +11,14 @@
 }
 @media (min-width: 640px) { .features__list { grid-template-columns: 1fr 1fr; } }
 
-.feature { background: surface; padding: 28px; transition: background-color 0.3s ease; }
+.feature { position: relative; overflow: hidden; background: surface; padding: 28px; transition: background-color 0.3s ease; }
 .feature:hover { background: surfaceSubtle; }
+.feature__rule { position: absolute; top: 0; left: 0; right: 0; height: 1px; background: accent; transform: scaleX(0); transform-origin: left; transition: transform 0.3s ease; }
+.feature:hover .feature__rule { transform: scaleX(1); }
+.feature__head { display: flex; align-items: center; justify-content: space-between; }
+.feature__icon { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 12px; background: primaryTint; color: primary; transition: background-color 0.3s ease; }
+.feature:hover .feature__icon { background: primaryTint2; }
+.feature__icon svg { width: 22px; height: 22px; }
 .feature__index { font-family: fontDisplay; font-size: 0.75rem; font-weight: 600; color: inkFaint; }
-.feature__title { font-family: fontDisplay; font-size: 1.125rem; font-weight: 700; color: ink; margin: 16px 0 8px; }
-.feature__desc { font-size: 0.875rem; color: inkSoft; }
+.feature__title { font-family: fontDisplay; font-size: 1.125rem; font-weight: 700; color: ink; margin-top: 20px; }
+.feature__desc { font-size: 0.875rem; color: inkSoft; margin-top: 8px; }

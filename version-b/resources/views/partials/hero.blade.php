@@ -34,7 +34,8 @@
         </div>
 
         <figure class="hero__visual">
-            <img class="hero__img"
+            <img class="hero__img" width="1100" height="880"
+                 fetchpriority="high" decoding="async"
                  src="https://images.unsplash.com/photo-1579165466949-3180a3d056d5?auto=format&fit=crop&w=1100&q=70"
                  alt="Professionista della salute mentale durante una sessione di valutazione">
             <figcaption class="hero__caption">

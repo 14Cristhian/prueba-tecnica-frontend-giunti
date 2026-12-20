@@ -14,7 +14,7 @@
     <div class="site-header__main">
         <div class="container site-header__inner">
             <a href="#top" class="logo" aria-label="Giunti Psychometrics — home">
-                <img src="{{ asset('img/giunti-logo.png') }}" alt="Giunti Psychometrics" class="logo__img">
+                <img src="{{ asset('img/giunti-logo.png') }}" alt="Giunti Psychometrics" class="logo__img" width="974" height="300">
             </a>
 
             <nav class="nav" aria-label="Navigazione principale">

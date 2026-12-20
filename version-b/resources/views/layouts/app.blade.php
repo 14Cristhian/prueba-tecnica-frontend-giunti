@@ -58,8 +58,7 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 19V5M5 12l7-7 7 7" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
     </button>
 
-    {{-- jQuery + script de la app (filtros, búsqueda, carrito, validación). --}}
-    <script src="{{ asset('js/jquery.min.js') }}"></script>
-    <script src="{{ asset('js/app.js') }}"></script>
+    {{-- Bundle (jQuery + app) minificado: filtros, búsqueda, carrito, validación. --}}
+    <script src="{{ asset('js/app.bundle.js') }}" defer></script>
 </body>
 </html>

@@ -7,6 +7,8 @@
 const { src, dest, watch, series, parallel } = require("gulp");
 const stylus = require("gulp-stylus");
 const cleanCSS = require("gulp-clean-css");
+const concat = require("gulp-concat");
+const terser = require("gulp-terser");
 
 /** Compila Stylus a CSS minificado. */
 function styles() {
@@ -16,12 +18,12 @@ function styles() {
     .pipe(dest("public/css"));
 }
 
-/** Copia jQuery y el script de la app a public/js. */
+/** Empaqueta jQuery + app en un único bundle minificado (menos requests). */
 function scripts() {
-  return src([
-    "node_modules/jquery/dist/jquery.min.js",
-    "resources/js/app.js",
-  ]).pipe(dest("public/js"));
+  return src(["node_modules/jquery/dist/jquery.min.js", "resources/js/app.js"])
+    .pipe(concat("app.bundle.js"))
+    .pipe(terser())
+    .pipe(dest("public/js"));
 }
 
 /** Recompila al guardar cambios. */
