@@ -1,7 +1,10 @@
 // Hero: copy a la izquierda, imagen con caption a la derecha.
 .hero { position: relative; overflow: hidden; background: surfaceMuted; border-bottom: 1px solid line; }
-.hero__grid { display: grid; gap: 48px; padding: 64px 0; align-items: center; }
-@media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; padding: 96px 0; } }
+.hero__fade { position: absolute; left: 0; right: 0; bottom: 0; height: 160px; background: linear-gradient(to bottom, transparent, canvas); pointer-events: none; }
+// padding-top/bottom (no el shorthand) para NO pisar el padding horizontal
+// del .container (igual que py + px separados en Tailwind).
+.hero__grid { position: relative; z-index: 1; display: grid; gap: 48px; padding-top: 64px; padding-bottom: 64px; align-items: center; }
+@media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 96px; } }
 
 .hero__title {
   font-family: fontDisplay; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: ink;
@@ -17,7 +20,9 @@
 .stats__item + .stats__item { padding-left: 32px; border-left: 1px solid lineStrong; }
 
 .hero__visual { position: relative; }
-.hero__img { width: 100%; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; border: 1px solid #fff; box-shadow: shadowLg; }
+// height: auto para que el aspect-ratio controle la altura (si no, el atributo
+// height="880" fija la altura y la imagen sale alta en vez de recortada 5/4).
+.hero__img { width: 100%; height: auto; aspect-ratio: 5 / 4; object-fit: cover; border-radius: 16px; border: 1px solid #fff; box-shadow: shadowLg; }
 .hero__caption {
   position: absolute; left: 0; right: 0; bottom: 0; padding: 48px 20px 16px;
   display: flex; align-items: center; gap: 10px; color: #fff; font-size: 0.875rem; font-weight: 500;

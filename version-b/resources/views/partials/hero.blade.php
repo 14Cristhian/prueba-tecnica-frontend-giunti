@@ -1,5 +1,7 @@
 {{-- Hero: titular, descripción, CTAs, estadísticas e imagen. --}}
 <section id="top" class="hero">
+    {{-- Degradado inferior que funde el tinte al fondo de página (como Next). --}}
+    <div class="hero__fade" aria-hidden="true"></div>
     <div class="container hero__grid">
         <div class="hero__copy">
             <span class="eyebrow">
