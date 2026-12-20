@@ -5,10 +5,20 @@
 .contact__grid { display: grid; gap: 48px; }
 @media (min-width: 1024px) { .contact__grid { grid-template-columns: 0.9fr 1.1fr; gap: 64px; } }
 
+// Datos de contacto con tile de icono (igual que Next): Email/Telefono son
+// enlaces (mailto/tel); Sede/Orari son texto.
 .contact__details { list-style: none; margin-top: 32px; display: flex; flex-direction: column; gap: 20px; }
-.contact__details li { display: flex; flex-direction: column; }
-.contact__label { font-size: 0.875rem; color: inkFaint; }
-.contact__details li span + span { color: ink; font-weight: 500; }
+.contact-detail__link { display: flex; align-items: center; gap: 16px; border-radius: 12px; }
+a.contact-detail__link { transition: color 0.2s ease; }
+a.contact-detail__link:hover { color: primaryDark; }
+.contact-detail__icon {
+  display: grid; place-items: center; flex-shrink: 0; width: 44px; height: 44px;
+  border-radius: 20px; background: surfaceMuted; color: primary;
+}
+.contact-detail__icon svg { width: 20px; height: 20px; }
+.contact-detail__text { display: flex; flex-direction: column; }
+.contact-detail__label { font-size: 0.875rem; color: inkFaint; }
+.contact-detail__value { font-size: 1rem; font-weight: 500; color: ink; }
 
 .form { background: #fff; border: 1px solid line; border-radius: 16px; padding: 24px; box-shadow: shadowSm; display: flex; flex-direction: column; gap: 20px; }
 @media (min-width: 640px) { .form { padding: 32px; } }
@@ -16,7 +26,7 @@
 .field { display: flex; flex-direction: column; gap: 8px; }
 .field__label { font-size: 0.875rem; font-weight: 600; color: ink; }
 .field__label span { color: danger; }
-.field__input { border: 1px solid line; border-radius: 10px; padding: 12px 16px; font: inherit; color: ink; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
+.field__input { border: 1px solid line; border-radius: 16px; padding: 12px 16px; font: inherit; line-height: 1.5; color: ink; transition: border-color 0.2s ease, box-shadow 0.2s ease; }
 .field__input:focus { outline: none; border-color: accent; box-shadow: 0 0 0 4px rgba(14, 165, 233, 0.15); }
 .field__input--area { resize: vertical; min-height: 128px; }
 .field--error .field__input { border-color: danger; }

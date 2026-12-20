@@ -6,18 +6,32 @@
 .hero__grid { position: relative; z-index: 1; display: grid; gap: 48px; padding-top: 64px; padding-bottom: 64px; align-items: center; }
 @media (min-width: 1024px) { .hero__grid { grid-template-columns: 1.05fr 0.95fr; padding-top: 96px; padding-bottom: 96px; } }
 
+// Columna de texto: flex con gap uniforme (28px), igual que Next (gap-7).
+.hero__copy { display: flex; flex-direction: column; align-items: flex-start; gap: 28px; }
+
+// El eyebrow del hero usa una regla más larga y clara que el de las secciones.
+.hero__copy .eyebrow { gap: 12px; }
+.hero__copy .eyebrow__rule { width: 32px; background: #548fcb; }
+
+// Tamaños escalonados idénticos a Next (2.5rem → 3rem → 3.5rem) y text-wrap:
+// balance para que los saltos de línea del titular coincidan.
 .hero__title {
   font-family: fontDisplay; font-weight: 800; letter-spacing: -0.03em; line-height: 1.05; color: ink;
-  font-size: clamp(2.5rem, 1.5rem + 4vw, 3.4rem); margin: 24px 0;
+  font-size: 2.5rem; text-wrap: balance;
 }
+@media (min-width: 640px) { .hero__title { font-size: 3rem; } }
+@media (min-width: 1024px) { .hero__title { font-size: 3.5rem; } }
 .hero__dot { color: accent; }
-.hero__text { color: inkSoft; font-size: 1.125rem; max-width: 36rem; }
-.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; margin: 28px 0; }
+.hero__text { color: inkSoft; font-size: 1.125rem; line-height: 1.625; max-width: 36rem; }
+.hero__actions { display: flex; flex-wrap: wrap; gap: 12px; }
+@media (min-width: 640px) { .hero__actions { flex-wrap: nowrap; } }
 
-.stats { display: flex; gap: 32px; margin-top: 8px; }
+.stats { display: flex; align-items: stretch; gap: 24px; margin-top: 12px; }
+@media (min-width: 640px) { .stats { gap: 32px; } }
 .stats__value { font-family: fontDisplay; font-weight: 700; font-size: 1.875rem; color: primaryDark; }
 .stats__label { font-size: 0.875rem; color: inkSoft; }
-.stats__item + .stats__item { padding-left: 32px; border-left: 1px solid lineStrong; }
+.stats__item + .stats__item { padding-left: 24px; border-left: 1px solid lineStrong; }
+@media (min-width: 640px) { .stats__item + .stats__item { padding-left: 32px; } }
 
 .hero__visual { position: relative; }
 // height: auto para que el aspect-ratio controle la altura (si no, el atributo
