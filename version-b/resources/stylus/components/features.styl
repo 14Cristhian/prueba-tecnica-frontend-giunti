@@ -7,7 +7,9 @@
 @media (min-width: 1024px) {
   .features__grid { grid-template-columns: repeat(12, minmax(0, 1fr)); gap: 64px; }
   .features__intro { grid-column: span 5; position: sticky; top: 112px; align-self: start; }
-  .features__list { grid-column: span 7; }
+  // align-self: start evita que la lista se estire a la altura del intro y
+  // deje ver el fondo gris (bg-line) en el espacio sobrante.
+  .features__list { grid-column: span 7; align-self: start; }
 }
 
 .features__list {
